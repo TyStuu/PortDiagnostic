@@ -1,5 +1,4 @@
-# Toolkit for port-scanning and network security diagnostics generation.
-### *Within the PortDiagnostic toolit, there are 2 programs with increasing levels of functionality.*
+# Toolkit for Port-Scanning and Network Security Diagnostics Generation.
 
 ## PortScan
 PortScan is a basic port scanning tool that shows which ports are open on the host network.
