@@ -20,7 +20,7 @@ def Scan(hostname, l_bound, u_bound, v):
             if v: print(f"Scanning port {port}... ")
             address = (target, port)
             sokt = socket.socket(socket.AF_INET, socket.SOCK_STREAM) #IPv4 and TCP
-            socket.setdefaulttimeout(3)
+            socket.setdefaulttimeout(1)
 
             response = sokt.connect_ex(address)
             if response == 0: #Response of 0 = sys-ack successful, no error

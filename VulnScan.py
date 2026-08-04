@@ -44,22 +44,44 @@ if __name__ == "__main__":
         params["pubEndDate"] = end.strftime('%Y-%m-%dT%H:%M:%S.000')
 
     if args.cvssV2Sev:
-        params["cvssV2Severity"] = args.cvssV2Sev
+        params["cvssV2Severity"] = str("cvssV2Severity=" + args.cvssV2Sev)
     if args.cvssV3Sev:
-        params["cvssV3Severity"] = args.cvssV3Sev
+        params["cvssV3Severity"] = str("cvssV3Severity=" + args.cvssV3Sev)
     if args.cvssV4Sev:
-        params["cvssV4Severity"] = args.cvssV4Sev
+        params["cvssV4Severity"] = str("cvssV4Severity=" + args.cvssV4Sev)
 
     scan_results = Scan(args.hostname, args.lower, args.upper, args.verbose)
-
+    print(f"Results: {scan_results}")
     for entry in scan_results:
+        BASE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+        NVD_URL = BASE_URL
+        MOD_URL = BASE_URL
+
         if entry["banner"]:
+            print("/" * 25)
             query = dict(params)
             query["keywordSearch"] = entry["banner"]
 
+            """for option in query:#Test
+                tag = query[option]
+                print(f"Key: {option}, Value: {tag}")
+                if tag != None:
+                    MOD_URL += str("?" + tag)"""
 
 
             #create url here using ?variable= concatenation
 
-        response = requests.get(url)
-        print(f"Response for port with banner{entry["banner"]}:\n{"-"*15}\n{response.json()}\n{"-"*15}")
+            f_query = {k: v for k, v in query.items() if v is not None}
+            response = requests.get(NVD_URL, params = f_query)
+            print(f"responseURL:{response.url}")
+
+            print(f"Status code: {response.status_code}")
+            print(f"Response body: {response.text[:500]}")
+
+            if response.status_code != 200:
+                print(f"NVD request failed with status {response.status_code}") #Getting 404 here. Idk why, fix tmo. Mybesomething to do with the norejected...
+            else:
+                data = response.json()
+            #print(f"madeURL: {NVD_URL}")
+        #response = requests.get(url)
+        #print(f"Response for port with banner{entry["banner"]}:\n{"-"*15}\n{response.json()}\n{"-"*15}")
