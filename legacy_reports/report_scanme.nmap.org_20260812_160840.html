@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vulnerability Report - scanme.nmap.org</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 2em; background: #f7f7f7; }
+    h1 { color: #222; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #333; color: #fff; }
+    tr:nth-child(even) { background: #f2f2f2; }
+    .sev-critical { border-left: 5px solid #b30000; }
+    .sev-high { border-left: 5px solid #e67300; }
+    .sev-medium { border-left: 5px solid #e6b800; }
+    .sev-low { border-left: 5px solid #4CAF50; }
+    .meta { color: #555; margin-bottom: 1.5em; }
+</style>
+</head>
+<body>
+    <h1>Vulnerability Scan Report</h1>
+    <p class="meta">
+        Target: <strong>scanme.nmap.org</strong><br>
+        Generated: 2026-08-12 16:08:40<br>
+        Total findings: 28
+    </p>
+    <table>
+        <tr>
+            <th>Port</th>
+            <th>Severity</th>
+            <th>CVE ID</th>
+            <th>Description</th>
+            <th>Reference</th>
+        </tr>
+        
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59995">CVE-2026-59995</a></td>
+            <td>sftp in OpenSSH before 10.4 does not properly constrain the location of downloaded files when &quot;sftp server:/path .&quot; is used with an attacker-controlled server.</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59996">CVE-2026-59996</a></td>
+            <td>scp in OpenSSH before 10.4 may place a file in the parent directory of an intended directory when the copy occurs between two remote destinations.</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59997">CVE-2026-59997</a></td>
+            <td>internal-sftp in sshd in OpenSSH before 10.4 recognizes only the first 9 command-line arguments, which can be important if a later command-line argument would have helped to ensure the intended securi...</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59998">CVE-2026-59998</a></td>
+            <td>sshd in OpenSSH before 10.4 has an undocumented security-relevant behavior: GSSAPIStrictAcceptorCheck has no value if the server is in Windows Active Directory.</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59999">CVE-2026-59999</a></td>
+            <td>In sshd in OpenSSH before 10.4, DisableForwarding=yes was supposed to take precedence over PermitTunnel=yes, but did not.</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-low">
+            <td>22</td>
+            <td>LOW</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60000">CVE-2026-60000</a></td>
+            <td>sshd in OpenSSH before 10.4 allows remote attackers to cause a denial of service (resource consumption from excessive authentication attempts) because MaxAuthTries was mishandled for GSSAPIAuthenticat...</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>22</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60001">CVE-2026-60001</a></td>
+            <td>sshd in OpenSSH before 10.4 does not always honor the minimum authentication delay.</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>22</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60002">CVE-2026-60002</a></td>
+            <td>ssh in OpenSSH before 10.4 can have a use-after-free when a server changes its host key during a key re-exchange. (This outcome occurs only on the client side.)</td>
+            <td><a href="https://marc.info/?l=openssh-unix-dev&amp;m=178333966933090&amp;w=2">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24072">CVE-2026-24072</a></td>
+            <td>An escalation of privilege bug in various modules in Apache HTTP 2.4.66 and earlier allows local .htaccess authors to read files with the privileges of the httpd user.
+
+Users are recommended to upgrad...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34059">CVE-2026-34059</a></td>
+            <td>Buffer Over-read vulnerability in Apache HTTP Server.
+
+This issue affects Apache HTTP Server: through 2.4.66.
+
+Users are recommended to upgrade to version 2.4.67, which fixes the issue.</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33857">CVE-2026-33857</a></td>
+            <td>Out-of-bounds Read vulnerability in mod_proxy_ajp of 
+
+Apache HTTP Server.
+
+This issue affects Apache HTTP Server: through 2.4.66.
+
+Users are recommended to upgrade to version 2.4.67, which fixes the...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34032">CVE-2026-34032</a></td>
+            <td>Improper Null Termination, Out-of-bounds Read vulnerability in Apache HTTP Server.
+
+This issue affects Apache HTTP Server: through 2.4.66.
+
+Users are recommended to upgrade to version 2.4.67, which fi...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-29169">CVE-2026-29169</a></td>
+            <td>A NULL pointer dereference in mod_dav_lock in Apache HTTP Server 2.4.66 and earlier may allow an attacker to crash the server with a malicious request.mod_dav_lock is not used internally by mod_dav or...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33006">CVE-2026-33006</a></td>
+            <td>A timing attack against mod_auth_digest in Apache HTTP Server 2.4.66 allows a bypass of Digest authentication by a remote attacker.
+
+Users are recommended to upgrade to version 2.4.67, which fixes thi...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33007">CVE-2026-33007</a></td>
+            <td>A NULL pointer dereference in the mod_authn_socache in Apache HTTP Server 2.4.66 and earlier allows an unauthenticated remote user to crash a child process in a caching forward proxy configuration.
+
+U...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33523">CVE-2026-33523</a></td>
+            <td>HTTP response splitting vulnerability in multiple Apache HTTP Server modules with untrusted or compromised backend servers.
+
+This issue affects Apache HTTP Server: from through 2.4.66.
+
+Users are reco...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-critical">
+            <td>80</td>
+            <td>CRITICAL</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28780">CVE-2026-28780</a></td>
+            <td>Heap-based Buffer Overflow vulnerability in mod_proxy_ajp of Apache HTTP Server.
+If mod_proxy_ajp connects to a malicious AJP server this AJP server can send a malicious AJP message back to mod_proxy_...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-critical">
+            <td>80</td>
+            <td>CRITICAL</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-29167">CVE-2026-29167</a></td>
+            <td>Use After Free vulnerability in Apache HTTP Server with mod_ldap in per-directory configuration
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.
+
+Users are recommended to upgrade to...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-29170">CVE-2026-29170</a></td>
+            <td>A cross-site scripting vulnerability exists in mod_proxy_ftp&#x27;s HTML directory list generation in Apache HTTP Server 2.4.67 and earlier when listing FTP directory contents either via forward or reverse...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34355">CVE-2026-34355</a></td>
+            <td>A buffer overflow in mod_proxy_html in Apache HTTP Server 2.4.67 and earlier allows an attack by an untrusted backend.
+Users are recommended to upgrade to version 2.4.68, which fixes this issue.</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34356">CVE-2026-34356</a></td>
+            <td>Heap-based Buffer Overflow vulnerability in Apache HTTP Server with malicious backend servers and ProxyPassReverseCookie*
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.
+
+Users are...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-critical">
+            <td>80</td>
+            <td>CRITICAL</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42535">CVE-2026-42535</a></td>
+            <td>A path handling issue in mod_dav_fs in Apache 2.4.67 and earlier allows a WebDAV content author to directly manipulate trusted DAV property databases, potentially causing child process crashes.
+
+Users...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42536">CVE-2026-42536</a></td>
+            <td>Heap-based Buffer Overflow vulnerability in Apache HTTP Server with mod_xml2enc, xml2StartParse, and untrusted content
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.
+
+Users are rec...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-43951">CVE-2026-43951</a></td>
+            <td>Out-of-bounds Read vulnerability in Apache HTTP Server with mod_headers and mod_mime and multiple response languages.
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-medium">
+            <td>80</td>
+            <td>MEDIUM</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-44119">CVE-2026-44119</a></td>
+            <td>Improper Privilege Management vulnerability in Apache HTTP Server 2.4.67 and earlier allows local .htaccess authors to read files with the privileges of the httpd user.
+
+This issue affects Apache HTTP...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-44185">CVE-2026-44185</a></td>
+            <td>Buffer Over-read vulnerability in Apache HTTP Server via outbound OCSP requests to an attacker controlled OCSP server
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.
+
+Users are reco...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-high">
+            <td>80</td>
+            <td>HIGH</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-44186">CVE-2026-44186</a></td>
+            <td>Loop with Unreachable Exit Condition (&#x27;Infinite Loop&#x27;) vulnerability in the mod_proxy_ftp module in Apache HTTP Server with an attacker controlled backend FTP server.
+
+This issue affects undefined: fr...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+        <tr class="sev-critical">
+            <td>80</td>
+            <td>CRITICAL</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-44631">CVE-2026-44631</a></td>
+            <td>Buffer Underwrite vulnerability in Apache HTTP Server on crafted regular expressions in the configuration.
+
+This issue affects Apache HTTP Server: from 2.4.0 through 2.4.67.
+
+Users are recommended to...</td>
+            <td><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Link</a></td>
+        </tr>
+    </table>
+</body>
+</html>

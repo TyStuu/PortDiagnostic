@@ -25,9 +25,6 @@ parser.add_argument('-u', '--upper', type=int, default=65535, help="Upper bound 
 parser.add_argument('-r', '--recent', action='store_true', help="Returns only the CVEs that were added to the NVD in the most recent 120 days.")
 parser.add_argument('--keywordsearch', action='store_true', help="Search the NVD using the keywords found in banner of each open port as opposed to a CPE search. By default uses CPE.")
 
-parser.add_argument("--report", action="store_true", help="placeholder")
-
-
 SEVERITY_GROUPING = parser.add_mutually_exclusive_group()
 SEVERITY_GROUPING.add_argument('--cvssV2Sev', type=str, choices=["LOW", "MEDIUM", "HIGH", "CRITICAL"],
                     help="Returns only the CVEs that match the provided CVSSv2 qualitative severity rating. None compatible with ofther CVS Severity versions.")
@@ -35,6 +32,10 @@ SEVERITY_GROUPING.add_argument('--cvssV3Sev', type=str, choices=["LOW", "MEDIUM"
                     help="Returns only the CVEs that match the provided CVSSv3 qualitative severity rating. None compatible with ofther CVS Severity versions")
 SEVERITY_GROUPING.add_argument('--cvssV4Sev', type=str, choices=["LOW", "MEDIUM", "HIGH", "CRITICAL"],
                     help="Returns only the CVEs that match the provided CVSSv4 qualitative severity rating. None compatible with ofther CVS Severity versions") 
+
+REPORT_TYPE = parser.add_mutually_exclusive_group()
+REPORT_TYPE.add_argument('-d', '--report', action= 'store_true', help="Generates a HTML report based of found vulnerabilities.")
+REPORT_TYPE.add_argument('--localrep', action='store_true', help= "Gives a short Edge-AI diagnosis of found vulnerabilities.")
 
 def ParseBanner(port, banner):
     """Grabs terms vendor, product and version for cpeName construction.
@@ -76,7 +77,6 @@ def BuildCPE(cpe_term):
     return f"cpe:2.3:a:{vendor}:{product}:{version}:*:*:*:*:*:*:*"
 
 def ExtractCVEData(cve_entry):
-
     cve = cve_entry.get("cve", {})
     cve_id = cve.get("id", "UNKNOWN")
 
@@ -214,7 +214,7 @@ if __name__ == "__main__":
     findings = []
 
     scan_results = Scan(args.hostname, args.lower, args.upper, args.verbose)
-    if v: print(f"Results: {scan_results}")
+    if args.verbose: print(f"Results: {scan_results}")
     for entry in scan_results:
 
         NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
@@ -234,9 +234,9 @@ if __name__ == "__main__":
 
             f_query = {k: v for k, v in query.items() if v is not None}
             response = requests.get(NVD_URL, params = f_query)
-            if args.v: print(f"responseURL:{response.url}")
+            if args.verbose: print(f"responseURL:{response.url}")
 
-            if args.v: print(f"Status code: {response.status_code}")
+            if args.verbose: print(f"Status code: {response.status_code}")
             #print(f"Response body: {response.text[:500]}")
 
             if response.status_code != 200:
@@ -245,7 +245,10 @@ if __name__ == "__main__":
                 data = response.json()
                 findings.append({"port" : entry["port"], "search_term": ks_term, "cves": data.get("vulnerabilities", [])})
 
-    if args.report:
+    if args.report or args.localrep:
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         output_path = f"report_{args.hostname}_{timestamp}.html"
         GenerateHTMLReport(args.hostname, findings, output_path)
+
+    if args.localrep:
+        print("Hi I AI lol.")
