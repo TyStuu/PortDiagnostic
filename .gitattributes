@@ -1,0 +1,2 @@
+# Store text with LF in Git; each machine checks out its own native endings.
+* text=auto

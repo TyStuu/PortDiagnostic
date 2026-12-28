@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+
+# Scan output describes real hosts, so it stays out of Git by default.
+report_*.html
+# The original reports are kept on purpose, as the "before" in the comparison.
+!legacy_reports/**

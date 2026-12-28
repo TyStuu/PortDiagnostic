@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portdiagnostic"
+version = "0.1.0.dev0"
+description = "Evidence-first triage of CVE matches from network scans."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.11", "requests>=2.32"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4", "ruff>=0.12"]
+
+[project.scripts]
+portdiagnostic = "portdiagnostic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+# The original scripts stay as they are until the package replaces them.
+extend-exclude = ["PortScan.py", "VulnScan.py", "legacy_reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
