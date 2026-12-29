@@ -8,7 +8,14 @@ One short entry per real decision: what we chose, what we rejected, and why.
 - **Rejected:** keeping 3.10, which the original scripts ran on.
 - **Why:** 3.10 stopped getting security fixes in October 2026. A security tool shouldn't ask people to run an unsupported Python.
 
-<!-- Tyler: entries 2 and 3 are yours.
-2. Why a failed lookup and "no CVEs found" are different states in models.py.
-3. How you fixed the timeouts, and which alternative you rejected.
--->
+## 2. A failed lookup is not the same as "no CVEs found" (28 Dec 2026)
+
+- **Chose:** a lookup result is either `ok` or `failed`, and a failed one must say why.
+- **Rejected:** returning an empty list when a lookup fails, as the original script effectively did.
+- **Why:** if NVD was down, the old report could say "No CVEs found", which looks like a clean result. A security tool shouldn't hide that it didn't check.
+
+## 3. Set timeouts on each socket (29 Dec 2026)
+
+- **Chose:** `sock.settimeout()` on the socket being used, with separate connect and read timeouts.
+- **Rejected:** `socket.setdefaulttimeout()`, even if called earlier.
+- **Why:** the default only applies to sockets created after it is set, so the first socket had no timeout and could hang forever. It also changes the timeout for the whole program.

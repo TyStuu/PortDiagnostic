@@ -76,3 +76,13 @@ def test_vsftpd():
 def test_product_name_in_the_wrong_place_is_ignored():
     banner = http("X-Note: OpenSSH_9.9", "Server: nginx/1.24.0")
     assert identify(banner).product == "nginx"
+
+
+def test_ssh_line_in_an_http_response_is_ignored():
+    banner = http("Server: nginx/1.24.0", "", "SSH-2.0-OpenSSH_9.9")
+    assert identify(banner).product == "nginx"
+
+
+def test_nginx_keeps_distro():
+    found = identify(http("Server: nginx/1.18.0 (Ubuntu)"))
+    assert (found.distro, found.distro_revision) == ("ubuntu", None)
