@@ -1,8 +1,4 @@
-"""Sequential TCP connect scan with banner grabbing.
-
-TASK 6 (Tyler): this keeps the timeout and port-range bugs of the original
-PortScan.py. tests/test_scan.py describes the behaviour we want.
-"""
+"""Sequential TCP connect scan with banner grabbing."""
 
 import socket
 
@@ -24,19 +20,21 @@ def scan_host(
     connect_timeout: float = 1.0,
     read_timeout: float = 3.0,
 ) -> list[OpenPort]:
-    """Return every open TCP port from lower to upper."""
+    """Return every open TCP port from lower to upper, both included."""
+    if not 1 <= lower <= upper <= 65535:
+        raise ValueError(f"invalid port range {lower}-{upper}: need 1 <= lower <= upper <= 65535")
     try:
         address = socket.gethostbyname(host)
     except socket.gaierror as exc:
         raise ScanError(f"could not resolve {host!r}") from exc
 
     found = []
-    for port in range(lower, upper):
+    for port in range(lower, upper + 1):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-            socket.setdefaulttimeout(connect_timeout)
+            sock.settimeout(connect_timeout)
             if sock.connect_ex((address, port)) != 0:
                 continue
-            socket.setdefaulttimeout(read_timeout)
+            sock.settimeout(read_timeout)
             found.append(OpenPort(port=port, banner=grab_banner(sock, port)))
     return found
 
